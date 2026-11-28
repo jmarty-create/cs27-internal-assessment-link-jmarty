@@ -1,4 +1,3 @@
-from loc_risk import get_eaws_danger_level
 def calculate_risk(data):
     #take out inputs on sections that the user fills in
     location = data["location"]
