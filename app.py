@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request,session,redirect
 from evaluation import calculate_risk
 from database import save_assessment,get_all_user_evaluations,get_single_evaluation,create_user,verify_user
-
+from loc_risk import get_eaws_danger_level
 app = Flask(__name__)
 app.secret_key = "slopeguard_secret_key_123" #this is what allows me to use the "session" part in flask and helps me manage the log ins
 @app.route('/')
@@ -21,17 +21,30 @@ def evaluate():
 
 @app.route('/calculate', methods=["POST"])
 def calculate():
+    eaws_mode = request.form.get("eaws_mode")
     manual_value = request.form.get("manual_eaws")
     location = request.form.get("location")
     user_id = session.get("user_id")
 
-    if manual_value not in ["1", "2", "3", "4", "5"]:
-        return render_template(
-            "evaluate.html",
-            error="Please select a valid avalanche danger level."
-        )
+    if eaws_mode == "auto":
+        eaws_danger = get_eaws_danger_level(location)
 
-    eaws_danger = int(manual_value)
+        if eaws_danger is None:
+            return render_template(
+                "evaluate.html",
+                error="Automatic data unavailable. Please enter the danger level manually.",
+                manual_required=True
+            )
+
+    else:
+        if manual_value not in ["1", "2", "3", "4", "5"]:
+            return render_template(
+                "evaluate.html",
+                error="Please select a valid avalanche danger level.",
+                manual_required=True
+            )
+
+        eaws_danger = int(manual_value)
     data = request.form.to_dict()
     data["eaws_danger"] = eaws_danger
     #calculate the risk using the validated inputs

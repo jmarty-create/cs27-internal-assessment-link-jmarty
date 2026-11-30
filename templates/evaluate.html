@@ -22,24 +22,46 @@
             <p style="color: red;">{{ error }}</p>
         {% endif %}
         <form action="/calculate" method="POST">
+
+        <p>
+            <label for="eaws_mode">Avalanche Rating:</label><br>
+            <select id="eaws_mode" name="eaws_mode"
+                    style="padding: 8px; width: 320px;">
+                <option value="auto" {% if not manual_required %}selected{% endif %}>
+                    Automatic Avalanche Data
+                </option>
+                <option value="manual" {% if manual_required %}selected{% endif %}>
+                    Manual Input
+                </option>
+            </select>
+        </p>
+
         <p>
                 <label for="location">Region / Area Location:</label><br>
                 <select id="location" name="location" required style="padding: 8px; width: 320px;">
-                    <option value="Lower Valais"> Haut Valais / Oberallis</option>
-                    <option value="Upper Valais">Bas Valais / Untervallis</option>
-                    <option value="Graubunden">Graubünden / Grisons (Engadin, Davos, St. Moritz)</option>
-                    <option value="Northern Alps">Northern Alps (Bernese Oberland/Central CH)</option>
-                    <option value="Eastern Alps">Eastern Alps (Glarus, St. Gallen, Alpstein)</option>
-                    <option value="Gotthard">Central Alps / Gotthard Region (Andermatt, Uri)</option>
-                    <option value="Ticino">Ticino / Tessin (Southern Alps)</option>
-                    <option value="Jura">Jura Mountains</option>
+                <option value="">-- Select Region --</option>
+                <option value="Aigle - Leysin">Aigle - Leysin</option>
+                <option value="Monthey - Val d'Illiez">Monthey - Val d'Illiez</option>
+                <option value="Martigny - Verbier">Martigny - Verbier</option>
+                <option value="Haut Val de Bagnes">Haut Val de Bagnes</option>
+                <option value="Arolla">Arolla</option>
+                <option value="Val d'Anniviers">Val d'Anniviers</option>
+                <option value="Saas Fee">Saas Fee</option>
+                <option value="Zermatt">Zermatt</option>
+                <option value="Gstaad">Gstaad</option>
+                <option value="Grindelwald">Grindelwald</option>
+                <option value="Engelberg">Engelberg</option>
+                <option value="Davos">Davos</option>
+                <option value="Flims">Flims</option>
+                <option value="Bernina">Bernina</option>
                 </select>
         </p>
 
 
             <p>
-                <label for="manual_eaws">Avalanche Danger Level:</label><br>
-                <select id="manual_eaws" name="manual_eaws" required style="padding: 8px; width: 320px;"> 8px; width: 320px;">
+                <label for="manual_eaws">Manual Avalanche Danger Level (if needed):</label><br>
+                <select id="manual_eaws" name="manual_eaws"
+                        style="padding: 8px; width: 320px;">
                     <option value="">-- Select EAWS Level --</option>
                     <option value="1">Level 1 - Low (Green)</option>
                     <option value="2">Level 2 - Moderate (Yellow)</option>
